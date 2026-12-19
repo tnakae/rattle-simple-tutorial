@@ -84,7 +84,7 @@ myproj/
     └── src/main.rt
 ```
 
-`MODULE.bazel` says where the `rattle/` folder is.
+`MODULE.bazel` says where the `rattle/` folder is. The file must be named `MODULE.bazel`; with any other name, Bazel stops with `must be invoked from within a workspace`.
 
 ```python
 bazel_dep(name = "rattle")
@@ -94,10 +94,20 @@ local_path_override(
 )
 ```
 
+`/path/to/repo` is where the Rattle repository is, and `path` names the `rattle/` folder inside it (the one holding `bazel/` and `library/`). It is not `build/rattle`, the compiler binary from 1.2. For example, if the repository is at `/home/you/rattle`, write `/home/you/rattle/rattle`.
+
 `.bazelrc` reads the user settings on the Rattle side.
 
 ```
 try-import /path/to/repo/rattle/user.bazelrc
+```
+
+`user.bazelrc` exists only if you have written settings of your own. When it is missing, `try-import` does nothing and goes on.
+
+In `hello/src/main.rt`, start with a program that does nothing.
+
+```rust
+fn main() {}
 ```
 
 In each crate's `BUILD.bazel`, labels are written `@rattle//...`.
@@ -112,6 +122,14 @@ rattle_binary(
 ```
 
 The rule's `name` is the crate's name. The root is `src/main.rt` (a binary) or `src/lib.rt` (a library).
+
+Run the following in `myproj/`. If it exits 0, you are done. The first build checks the proofs of the standard library, so it takes a few minutes.
+
+```sh
+cd myproj
+bazel build //hello
+./bazel-bin/hello/hello
+```
 
 ## 1.5 The folders of a crate
 

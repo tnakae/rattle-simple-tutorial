@@ -13,6 +13,9 @@ build/
 
 # Delete scratch files made while practising (such as Holes.antt from chapter 8) before committing
 
+# The practice module of chapter 1 (1.4)
+/myproj/
+
 # Editors and operating systems
 .DS_Store
 .vscode/

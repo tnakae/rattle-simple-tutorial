@@ -84,7 +84,7 @@ myproj/
     └── src/main.rt
 ```
 
-`MODULE.bazel` には、`rattle/` フォルダの場所を書きます。
+`MODULE.bazel` には、`rattle/` フォルダの場所を書きます。ファイル名は `MODULE.bazel` です。名前が違うと、Bazel は `must be invoked from within a workspace` というエラーで止まります。
 
 ```python
 bazel_dep(name = "rattle")
@@ -94,10 +94,20 @@ local_path_override(
 )
 ```
 
+`/path/to/repo` は Rattle のリポジトリの場所で、`path` にはその中の `rattle/` フォルダ（`bazel/` や `library/` があるフォルダ）を書きます。1.2 で作った `build/rattle`（コンパイラの実行ファイル）ではありません。たとえば、リポジトリを `/home/you/rattle` に置いたなら `/home/you/rattle/rattle` です。
+
 `.bazelrc` は Rattle 側の利用者設定を読み込みます。
 
 ```
 try-import /path/to/repo/rattle/user.bazelrc
+```
+
+`user.bazelrc` は、自分で設定を書いたときにだけできるファイルです。なくても `try-import` は何もせずに進みます。
+
+`hello/src/main.rt` には、まず何もしないプログラムを書きます。
+
+```rust
+fn main() {}
 ```
 
 各クレートの `BUILD.bazel` では、ラベルを `@rattle//...` と書きます。
@@ -112,6 +122,14 @@ rattle_binary(
 ```
 
 ルールの `name` がそのままクレート名になります。ルートは `src/main.rt`（バイナリ）か `src/lib.rt`（ライブラリ）です。
+
+`myproj/` で次を実行し、exit 0 で終われば完了です。最初は標準ライブラリの証明が検査されるので、数分かかります。
+
+```sh
+cd myproj
+bazel build //hello
+./bazel-bin/hello/hello
+```
 
 ## 1.5 クレートのフォルダ構成
 
