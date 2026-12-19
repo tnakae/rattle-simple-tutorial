@@ -176,4 +176,6 @@ pub impl-Tally-count {𝓁} : needs.impl-Tally-count-needs {𝓁}
 impl-Tally-count = record { returns = λ known. grind_qf }
 ```
 
+Add these proofs to the `proofs/Lib.antt` of 13.5. Put the line `from std.Path use refl` with the `from` lines at the top (below `from std.Logic use inl, inr`), not at the end of the file. In AnTT a `from` line stands at the top of its file, above every declaration; added at the end, it is refused with `a `from` line stands at the top of its file`.
+
 The answer for a method is named `impl-TypeName-methodName`.

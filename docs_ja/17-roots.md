@@ -34,7 +34,7 @@ crates/                           Bazel モジュール (第 1 章 1.4 の形)
   主張 main は 42 を返す
 ```
 
-> **検証の状況**：`roots/specs/Lib.antt` は AnTT の検査器で受理されることを確認済みです（`antt check specs`）。`.rt` ファイルと `proofs/` は、x86-64 Linux 上の Rattle コンパイラでしか検査できないため **未検証** です。Rattle のリポジトリにある検証済みの例と同じ書き方に揃えてありますが、17.6 の手順で確かめ、残ったゴールは `.dev` の出力を見て埋めてください。
+> **検証の状況**：`roots/specs/Lib.antt` は AnTT の検査器で受理されることを確認済みです（`antt check specs`）。`.rt` ファイルと `proofs/` も、x86-64 Linux 上の Rattle コンパイラ（Rattle のリポジトリの 2026-12-17 の版、Bazel 9.3.1）で 17.6 の手順どおりに検査し、`bazel build //roots //isqrt //app` が exit 0、`bazel run //app` の終了ステータスが 42 になることを確認済みです。
 
 ## 17.1 仕様の層：`IsRoot` と一意性
 

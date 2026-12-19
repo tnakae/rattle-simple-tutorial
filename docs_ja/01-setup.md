@@ -36,6 +36,8 @@ cargo build --release -p antt
 ./target/release/antt --help
 ```
 
+リリースビルドは全体をまとめて最適化する設定（`lto = "fat"`、`codegen-units = 1`）なので、10 分前後かかります（32 コアの x86-64 Linux で約 9 分半）。最後の `antt` 本体のコンパイルは 1 コアしか使わないため、止まったように見えますが、そのまま待ってください。
+
 `../rattle/antt/target/release/antt` ができれば完了です。以下では、これにパスが通っているものとして `antt` と書きます。
 
 > Mac では「`/proc/self/exe` が開けないのでキャッシュを使わない」という注意が毎回出ますが、検査の結果には影響しません。

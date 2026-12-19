@@ -93,9 +93,9 @@ Rattle のコードの部分は Rust の文法をそのまま使うので、ま�
 | [`antt/`](antt) | 第 7〜12 章の AnTT コード。`antt check src` で検査する独立プロジェクト | `antt check src` で全部受理されることを確認済み |
 | [`lean/`](lean) | 第 7 章の Lean 4 との比較 | `lean Compare.lean`（Lean 4.37.1）で検査済み |
 | [`crates/roots/specs`](crates/roots/specs/Lib.antt) | 第 17 章の仕様・アルゴリズム・定理 | `antt check specs` で確認済み |
-| [`crates/`](crates) の `.rt` と `proofs/` | 第 17 章の Rattle 実装とその証明 | **未検証**。Rattle は x86-64 Linux 専用で、検査にはそこでビルドしたコンパイラが要る。第 17 章の手順で確認してほしい |
+| [`crates/`](crates) の `.rt` と `proofs/` | 第 17 章の Rattle 実装とその証明 | x86-64 Linux の Rattle コンパイラで、第 17 章 17.6 の手順どおりに検査済み（`bazel build` が exit 0、`app` の終了ステータスが 42） |
 
-第 5 章以降の Rattle コードは、原則として Rattle のリポジトリの CI で証明が通っているファイル（`rattle/tests/...`）から引用し、引用元を書いています。
+第 5 章以降の Rattle コードは、原則として Rattle のリポジトリの CI で証明が通っているファイル（`rattle/tests/...`）から引用し、引用元を書いています。第 5・13・14・15 章の写経用のコードは、本文のとおりに組み立てた外部モジュール（第 1 章 1.4）でも、x86-64 Linux でビルドと証明が通ることを確認しています。
 
 コードのコメントは、日本語版でも英語で書いています。打ち込んだものが付属のファイルと一致するようにするためです。
 

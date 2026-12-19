@@ -36,6 +36,8 @@ cargo build --release -p antt
 ./target/release/antt --help
 ```
 
+The release build optimizes everything together (`lto = "fat"`, `codegen-units = 1`), so it takes about ten minutes (about nine and a half on a 32-core x86-64 Linux machine). The last step, compiling `antt` itself, uses a single core and may look stuck; let it run.
+
 You are done when `../rattle/antt/target/release/antt` exists. From here on it is written as `antt`, assuming it is on your `PATH`.
 
 > On a Mac, every run prints a note that the cache is not used because `/proc/self/exe` can't be opened. It does not affect the results.
