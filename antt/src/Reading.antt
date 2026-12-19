@@ -1,0 +1,61 @@
+-- Chapter 7: reading AnTT
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, false, true
+from std.Path use refl, ◌≡◌
+
+-- 7.2 A function's type and definition: Rust's fn add(a: u32, b: u32) -> u32 { a + b }
+add : ℕ → ℕ → ℕ
+add a b = a + b
+
+-- 7.3 Application needs no parentheses or commas. Parentheses only group
+seven : ℕ
+seven = add 3 4
+
+nested : ℕ
+nested = add (add 1 2) (add 3 4)
+
+-- 7.4 Passing only some arguments gives a function that waits for the rest (currying)
+add-ten : ℕ → ℕ
+add-ten = add 10
+
+-- 7.5 The anonymous function λ: Rust's |n| n * 2
+double : ℕ → ℕ
+double = λ n. n * 2
+
+twice : (ℕ → ℕ) → ℕ → ℕ
+twice f x = f (f x)
+
+forty-two : ℕ
+forty-two = twice double 10 + 2
+
+-- 7.6 A type with named arguments: (a b : ℕ) → ... is the same as ℕ → ℕ → ...
+add' : (a b : ℕ) → ℕ
+add' a b = a + b
+
+-- 7.7 An implicit argument {A : Type 0}: the caller doesn't write it (Rust's fn first<T>(...))
+first {ℓ} : {A : Type ℓ} → A → A → A
+first a b = a
+
+first-of-bools : Bool
+first-of-bools = first true false
+
+-- 7.8 let ... in
+area : ℕ → ℕ → ℕ
+area w h = let both = w * h in both
+
+-- 7.9 Propositions are types too. A named argument says "for every n"
+add-zero : (n : ℕ) → n + 0 ≡ n
+add-zero n = omega
+
+-- "implies" is →. The hypothesis h is a value: evidence that a < b
+lt-le : (a b : ℕ) → a < b → a ≤ b
+lt-le a b h = omega
+
+-- 7.10 Checking by computation
+check-seven : seven ≡ 7
+unfolding seven add
+check-seven = refl
+
+check-forty-two : forty-two ≡ 42
+unfolding forty-two twice double
+check-forty-two = refl

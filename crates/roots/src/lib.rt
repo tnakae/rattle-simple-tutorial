@@ -1,0 +1,10 @@
+//! The specification of the integer square root and two reference algorithms. The substance is in `specs/Lib.antt`.
+//!
+//! `hold` does nothing. The build goes through only when every theorem is proved
+//! (written the same way as `hold` in ray_tracer/theorems).
+
+#![total]
+
+pub fn hold()
+    ensures { specs.RootIsUnique × specs.AlgorithmsAreRoots × specs.SpecPinsLinear }
+{}

@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+double : ℕ → ℕ
+double n = n + n
+
+double-two : double 2 ≡ 4
+unfolding double
+double-two = refl
+
+answer : ℕ
+answer = double 21

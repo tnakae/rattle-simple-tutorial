@@ -1,0 +1,38 @@
+-- Chapter 10: equality and proofs
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Nat use add_assoc, zero-add
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+from tutorial.Basics use Tree, leaf, mirror, node, size, sum
+
+-- 10.1 A proposition is a type, and a proof is a value. refl proves that both sides compute to the same thing
+two-plus-two : 2 + 2 ≡ 4
+two-plus-two = refl
+
+-- 10.2 sym / ∙ / ap: turn an equation around, chain two, pass one through a function
+flip {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a
+flip p = sym p
+
+chain {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c
+chain p q = p ∙ q
+
+through : (f : ℕ → ℕ) (a b : ℕ) → a ≡ b → f a ≡ f b
+through f a b p = ap f p
+
+-- 10.3 Induction is a recursive function. The recursive call is the induction hypothesis
+sum-append : (xs ys : List ℕ) → sum (xs ++ ys) ≡ sum xs + sum ys
+unfolding sum
+sum-append [] ys = sym (zero-add (sum ys))
+sum-append (x ∷ xs) ys = ap (λ s. x + s) (sum-append xs ys) ∙ sym (add_assoc x (sum xs) (sum ys))
+
+-- 10.4 rw: rewrite with equations, then refl
+mirror-mirror {ℓ} : {A : Type ℓ} (t : Tree A) → mirror (mirror t) ≡ t
+unfolding mirror
+mirror-mirror leaf = refl
+mirror-mirror (node l x r) = rw (mirror-mirror l, mirror-mirror r) refl
+
+-- 10.5 Pass the recursive call to a tactic as a fact
+size-mirror {ℓ} : {A : Type ℓ} (t : Tree A) → size (mirror t) ≡ size t
+unfolding size mirror
+size-mirror leaf = refl
+size-mirror (node l x r) = omega (size-mirror l, size-mirror r)

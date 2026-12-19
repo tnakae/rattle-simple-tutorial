@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The claim about the whole program (like claim in ray_tracer)
+rattle_binary(
+    name = "app",
+    deps = [
+        "//isqrt",
+        "//roots",
+        "@rattle//library/std",
+    ],
+)

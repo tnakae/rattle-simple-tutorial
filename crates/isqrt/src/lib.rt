@@ -1,0 +1,21 @@
+//! An implementation of the integer square root. It uses the fact that adding the odd numbers 1, 3, 5, 7, ... gives the squares 1, 4, 9, 16, ....
+//! It doesn't multiply, so linear arithmetic settles the proof obligation of every operation.
+
+#![total]
+
+ghost { from Rattle.roots.specs use IsRoot };
+
+pub fn isqrt(n: u32) -> u32
+    ensures { IsRoot n result }
+{
+    let wide = n as u64;
+    let mut square: u64 = 0; // always r * r
+    let mut odd: u64 = 1; // always 2 * r + 1
+    let mut r: u64 = 0;
+    while square + odd <= wide {
+        square += odd;
+        odd += 2;
+        r += 1;
+    }
+    r as u32
+}

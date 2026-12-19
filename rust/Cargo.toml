@@ -1,0 +1,7 @@
+[package]
+name = "rust-basics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The examples of chapters 2 to 4. Run one at a time, as in `cargo run --example e02_values`.

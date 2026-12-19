@@ -1,0 +1,21 @@
+# Bazel (crates/ is a Bazel module of its own, treated like rattle/tests/outside/.gitignore)
+bazel-*
+MODULE.bazel.lock
+user.bazelrc
+.bazelrc.user
+
+# Output of unverified Rattle builds (rattle build --unproved --output build/...)
+build/
+
+# The AnTT cache lives in ~/.cache/antt by default and leaves nothing in the working tree.
+# This covers ANTT_CACHE_DIR pointed inside the working tree.
+.antt-cache/
+
+# Delete scratch files made while practising (such as Holes.antt from chapter 8) before committing
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

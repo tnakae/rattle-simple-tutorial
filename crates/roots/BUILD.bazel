@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The specification, the algorithms and theorems about them (like optics + equation + theorems in ray_tracer)
+rattle_library(
+    name = "roots",
+    deps = ["@rattle//library/std"],
+)

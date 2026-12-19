@@ -1,0 +1,42 @@
+-- Chapter 11: tactics
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌
+from tutorial.Basics use larger, sum
+
+-- 11.1 omega: linear arithmetic on naturals (+, -, multiplying by constants, ≤, <)
+lt-trans : (a b c : ℕ) → a < b → b < c → a + 2 ≤ c
+lt-trans a b c p q = omega
+
+monus : (a b : ℕ) → b ≤ a → a - b + b ≡ a
+monus a b h = omega
+
+-- 11.2 Passing the induction hypothesis to omega (another proof of sum-append from chapter 10)
+sum-append : (xs ys : List ℕ) → sum (xs ++ ys) ≡ sum xs + sum ys
+unfolding sum
+sum-append [] ys = omega
+sum-append (x ∷ xs) ys = omega (sum-append xs ys)
+
+-- 11.3 omega expands products
+square-step : (r : ℕ) → (r + 1) * (r + 1) ≡ r * r + 2 * r + 1
+square-step r = omega
+
+-- 11.4 grind: equations, case splits and arithmetic together (unfolding is needed to open cond)
+larger-is-upper : (a b : ℕ) → (a ≤ larger a b) × (b ≤ larger a b)
+larger-is-upper a b = grind
+
+-- 11.5 grind_qf: equations with branches on Bool
+larger-comm : (a b : ℕ) → larger a b ≡ larger b a
+larger-comm a b = grind_qf
+
+-- 11.6 Making and using ⊎ (or)
+compare : (a b : ℕ) → (a < b) ⊎ (b ≤ a)
+compare a b = omega
+
+use-compare : (a b : ℕ) → (a < b) ⊎ (b ≤ a) → a ≤ larger a b
+use-compare a b h = elim h [ inl lt ↦ grind | inr ge ↦ grind ]
+
+-- 11.7 Anything follows from a contradiction
+impossible : (n : ℕ) → n < n → n ≡ 42
+impossible n h = absurd omega

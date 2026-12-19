@@ -1,0 +1,11 @@
+//! A program that claims its exit status is 42.
+//! The claim is proved only from the contract (specification) of `isqrt` and the theorem that the specification pins down one answer.
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 42 }
+{
+    let r = isqrt::isqrt(1764);
+    prove! { r ≡ 42 };
+    r as u8
+}

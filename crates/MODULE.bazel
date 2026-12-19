@@ -1,0 +1,7 @@
+"""The crates of chapter 17 of the tutorial, used as a Bazel module outside the Rattle repository."""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../../rattle/rattle",
+)

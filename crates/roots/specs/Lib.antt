@@ -1,0 +1,112 @@
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Bool use leb, ltb
+from std.Bool use cond
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use refl, subst, ◌≡◌
+
+-- The specification, algorithms and theorems of the integer square root (chapter 17).
+-- This file imports only std and native, so `antt check specs` checks it on its own.
+
+-- ---- Specification: r is the integer square root of n
+abbrev pub IsRoot : ℕ → ℕ → Type 0
+IsRoot n r = (r * r ≤ n) × (n < (r + 1) * (r + 1))
+
+-- ---- A theorem about the specification: there is only one answer
+
+-- Lemma: squaring is monotone (omega does no nonlinear reasoning, so the difference d is made a variable and expanded)
+sq-mono-by : (a b d : ℕ) → b ≡ a + d → a * a ≤ b * b
+sq-mono-by a b d e = rw e omega
+
+pub sq-mono : (a b : ℕ) → a ≤ b → a * a ≤ b * b
+sq-mono a b h = sq-mono-by a b (b - a) omega
+
+pub root-unique : (n a b : ℕ) → IsRoot n a → IsRoot n b → a ≡ b
+root-unique n a b p q =
+    let ab = sq-mono (a + 1) b in
+    let ba = sq-mono (b + 1) a in
+    let cases : (a + 1 ≤ b) ⊎ (b + 1 ≤ a) ⊎ (a ≡ b) = omega in
+    elim cases [
+      | inl lt ↦ absurd (omega (ab lt))
+      | inr rest ↦ elim rest [ inl gt ↦ absurd (omega (ba gt)) | inr same ↦ same ]
+    ]
+
+-- Algorithm 1: count r up one at a time (fuel makes it structural recursion)
+abbrev pub climb : (fuel n r : ℕ) → ℕ
+climb zero n r = r
+climb (suc fuel) n r = cond (leb ((r + 1) * (r + 1)) n) (climb fuel n (r + 1)) r
+
+abbrev pub linear : ℕ → ℕ
+linear n = climb (suc n) n 0
+
+pub climb-correct : (fuel n r : ℕ) → r * r ≤ n → n < r + fuel → IsRoot n (climb fuel n r)
+climb-correct zero n r low within = (low, omega)
+climb-correct (suc fuel) n r low within =
+    let cases : ((r + 1) * (r + 1) ≤ n) ⊎ (n < (r + 1) * (r + 1)) = omega in
+    elim cases [
+      | inl up ↦ let ih = climb-correct fuel n (r + 1) up omega in grind
+      | inr stop ↦ grind
+    ]
+
+pub linear-correct : (n : ℕ) → IsRoot n (linear n)
+linear-correct n = climb-correct (suc n) n 0 omega omega
+
+-- Algorithm 2: bisection. Narrow the interval while keeping lo * lo ≤ n < hi * hi
+abbrev pub search : (fuel n lo hi : ℕ) → ℕ
+search zero n lo hi = lo
+search (suc fuel) n lo hi =
+    let mid = (lo + hi) / 2 in
+    cond (ltb (lo + 1) hi) (cond (leb (mid * mid) n) (search fuel n mid hi) (search fuel n lo mid)) lo
+
+abbrev pub bisect : ℕ → ℕ
+bisect n = search (suc n) n 0 (suc n)
+
+pub search-correct : (fuel n lo hi : ℕ)
+    → lo * lo ≤ n → n < hi * hi → lo < hi → hi ≤ lo + fuel + 1
+    → IsRoot n (search fuel n lo hi)
+search-correct zero n lo hi low high order width = let one : hi ≡ lo + 1 = omega in (low, subst (λ h. n < h * h) one high)
+search-correct (suc fuel) n lo hi low high order width =
+    let mid = (lo + hi) / 2 in
+    let wide : (lo + 1 < hi) ⊎ (hi ≡ lo + 1) = omega in
+    elim wide [
+      | inr one ↦ grind
+      | inl more ↦
+          let cases : (mid * mid ≤ n) ⊎ (n < mid * mid) = omega in
+          elim cases [
+            | inl up ↦ let ih = search-correct fuel n mid hi up high omega omega in grind
+            | inr down ↦ let ih = search-correct fuel n lo mid low down omega omega in grind
+          ]
+    ]
+
+pub bisect-correct : (n : ℕ) → IsRoot n (bisect n)
+bisect-correct n = search-correct (suc n) n 0 (suc n) omega omega omega omega
+
+-- The two algorithms return the same value, by way of the specification
+pub algorithms-agree : (n : ℕ) → linear n ≡ bisect n
+algorithms-agree n = root-unique n (linear n) (bisect n) (linear-correct n) (bisect-correct n)
+
+-- Checking concrete values
+pub root-1764 : (r : ℕ) → IsRoot 1764 r → r ≡ 42
+root-1764 r p = root-unique 1764 r 42 p (omega, omega)
+
+linear-1764 : linear 1764 ≡ 42
+linear-1764 = refl
+
+bisect-1764 : bisect 1764 ≡ 42
+bisect-1764 = refl
+
+-- ---- Theorems named as types (so that Rattle contracts can refer to them)
+
+-- The specification pins down one answer
+abbrev pub RootIsUnique : Type 0
+RootIsUnique = (n a b : ℕ) → IsRoot n a → IsRoot n b → a ≡ b
+
+-- Both algorithms meet the specification
+abbrev pub AlgorithmsAreRoots : Type 0
+AlgorithmsAreRoots = ((n : ℕ) → IsRoot n (linear n)) × ((n : ℕ) → IsRoot n (bisect n))
+
+-- Every answer that meets the specification equals the reference algorithm's value
+abbrev pub SpecPinsLinear : Type 0
+SpecPinsLinear = (n r : ℕ) → IsRoot n r → r ≡ linear n
+
+pub spec-pins-linear : SpecPinsLinear
+spec-pins-linear n r p = root-unique n r (linear n) p (linear-correct n)

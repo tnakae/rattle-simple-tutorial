@@ -1,0 +1,2 @@
+# Read the user's settings in the Rattle folder (as tests/outside does).
+try-import %workspace%/../../rattle/rattle/user.bazelrc

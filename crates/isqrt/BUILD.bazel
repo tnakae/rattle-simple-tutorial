@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The implementation (like plain in ray_tracer)
+rattle_library(
+    name = "isqrt",
+    deps = [
+        "//roots",
+        "@rattle//library/std",
+    ],
+)

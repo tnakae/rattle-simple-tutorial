@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+-- The other goals (init, preserved, smaller, overflow, returns) are left to the default tactic.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

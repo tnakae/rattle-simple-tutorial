@@ -1,0 +1,42 @@
+-- Chapter 12: writing specifications (predicates, relations, existence, uniqueness)
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from native.Bool use ltb
+from native.List use get_elem?
+from std.Bool use cond
+from std.List use List, [], ◌++◌, ◌∷◌, append_assoc
+from std.Logic use ◌≢◌, ◌⊎◌
+from std.Option use some
+from std.Path use refl, ◌≡◌
+from tutorial.Basics use larger
+
+-- 12.1 A predicate is a function that returns a Type 0. A proof is a tuple of evidence
+abbrev pub IsEven : ℕ → Type 0
+IsEven n = (k : ℕ) × (n ≡ k + k)
+
+six-is-even : IsEven 6
+six-is-even = (3, refl)
+
+-- 12.2 A specification as a relation: it says only which answers are allowed
+abbrev pub IsMax : ℕ → ℕ → ℕ → Type 0
+IsMax a b m = (a ≤ m) × (b ≤ m) × ((m ≡ a) ⊎ (m ≡ b))
+
+-- 12.3 Proving that a function (an algorithm) meets the specification
+larger-is-max : (a b : ℕ) → IsMax a b (larger a b)
+larger-is-max a b = grind
+
+-- 12.4 The specification pins down a single answer (uniqueness)
+max-unique : (a b m n : ℕ) → IsMax a b m → IsMax a b n → m ≡ n
+max-unique a b m n p q = grind
+
+-- 12.5 Specifications about lists: for all (→) and not (≢)
+abbrev pub Absent : ℕ → List ℕ → Type 0
+Absent key xs = (i : ℕ) → get_elem? xs i ≢ some key
+
+-- 12.6 A recursive specification function and a lemma about it (used in chapter 14)
+abbrev pub below : ℕ → List ℕ → List ℕ
+below _ [] = []
+below limit (x ∷ rest) = cond (ltb x limit) [ x ] [] ++ below limit rest
+
+pub below-append : (limit : ℕ) (xs ys : List ℕ) → below limit (xs ++ ys) ≡ below limit xs ++ below limit ys
+below-append _ [] _ = refl
+below-append limit (x ∷ xs) ys = grind (append_assoc, below-append limit xs ys)

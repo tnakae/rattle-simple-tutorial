@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.app.crate.needs use main-prove-goal
+from Rattle.roots.specs use root-1764
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+-- Only the claim of `prove!` is answered by hand: from the ensures of isqrt, and the fact that 42 is the only square root of 1764.
+pub main-prove {𝓁} : main-prove-goal {𝓁}
+main-prove known = root-1764 _ known.isqrt-r.ensures.value

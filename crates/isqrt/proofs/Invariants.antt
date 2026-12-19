@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ◌*◌, ◌+◌, ◌-◌, ◌≤◌
+from Rattle.isqrt.crate.given use isqrt-given
+from std.Path use ◌≡◌
+
+-- The loop is named after `square`, the first variable its condition reads.
+abbrev pub isqrt {𝓁} : isqrt-given {𝓁, _}
+isqrt = record {
+  loop-square = λ now.
+      (now.square ≡ now.r * now.r)
+      × (now.odd ≡ 2 * now.r + 1)
+      × (now.square ≤ now.wide)
+      × (now.r ≤ now.square)
+      × (now.wide ≡ now.n);
+  loop-square-measure = λ now. now.wide - now.square;
+}
