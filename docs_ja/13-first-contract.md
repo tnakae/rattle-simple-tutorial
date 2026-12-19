@@ -177,4 +177,6 @@ pub impl-Tally-count {𝓁} : needs.impl-Tally-count-needs {𝓁}
 impl-Tally-count = record { returns = λ known. grind_qf }
 ```
 
+証明は 13.5 の `proofs/Lib.antt` に足します。ただし `from std.Path use refl` の行は、ファイルの末尾ではなく先頭の `from` 行の並び（`from std.Logic use inl, inr` の下）に置きます。AnTT では `from` 行はファイルの先頭、どの宣言よりも上に書く決まりで、末尾に足すと `a `from` line stands at the top of its file` というエラーになります。
+
 メソッドの答えの名前は `impl-型名-メソッド名` です。

@@ -93,9 +93,9 @@ The code part of Rattle uses Rust syntax as it is, so you first learn as much Ru
 | [`antt/`](antt) | the AnTT code of chapters 7–12, a project of its own checked with `antt check src` | confirmed to be accepted in full by `antt check src` |
 | [`lean/`](lean) | the comparison with Lean 4 in chapter 7 | checked with `lean Compare.lean` (Lean 4.37.1) |
 | [`crates/roots/specs`](crates/roots/specs/Lib.antt) | the specification, algorithms and theorems of chapter 17 | confirmed with `antt check specs` |
-| the `.rt` files and `proofs/` in [`crates/`](crates) | the Rattle implementation of chapter 17 and its proofs | **unverified**. Rattle runs on x86-64 Linux only, and checking needs a compiler built there. Please check them with the steps in chapter 17 |
+| the `.rt` files and `proofs/` in [`crates/`](crates) | the Rattle implementation of chapter 17 and its proofs | checked by the Rattle compiler on x86-64 Linux with the steps of chapter 17, 17.6 (`bazel build` exits with 0, and `app` exits with status 42) |
 
-The Rattle code from chapter 5 on is, as a rule, quoted from files whose proofs go through in the CI of the Rattle repository (`rattle/tests/...`), and the source of each quotation is given.
+The Rattle code from chapter 5 on is, as a rule, quoted from files whose proofs go through in the CI of the Rattle repository (`rattle/tests/...`), and the source of each quotation is given. The code to copy out in chapters 5, 13, 14 and 15 has also been built, proofs included, on x86-64 Linux in an outside module (chapter 1, 1.4) put together as the text says.
 
 The code comments are in English in both language versions, so that what you type matches the files.
 

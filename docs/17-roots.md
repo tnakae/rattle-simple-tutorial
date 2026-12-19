@@ -34,7 +34,7 @@ This is how the proofs connect.
   claim: main returns 42
 ```
 
-> **What has been checked**: `roots/specs/Lib.antt` has been confirmed to be accepted by the AnTT checker (`antt check specs`). The `.rt` files and `proofs/` can be checked only by the Rattle compiler on x86-64 Linux, so they are **unverified**. They follow the same style as the verified examples in the Rattle repository, but check them with the steps in 17.6, and fill in any goals left by looking at the output of `.dev`.
+> **What has been checked**: `roots/specs/Lib.antt` has been confirmed to be accepted by the AnTT checker (`antt check specs`). The `.rt` files and `proofs/` have also been checked by the Rattle compiler on x86-64 Linux (the Rattle repository as of 2026-12-17, Bazel 9.3.1) with the steps in 17.6: `bazel build //roots //isqrt //app` exits with 0, and `bazel run //app` exits with status 42.
 
 ## 17.1 The specification layer: `IsRoot` and uniqueness
 
