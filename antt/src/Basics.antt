@@ -6,20 +6,20 @@ from std.List use List, [], ◌∷◌
 from std.Option use Option, none, some
 from std.Path use refl, ◌≡◌
 
--- 9.1 A function is a type signature and clauses
+-- 9.2 A function is a type signature and clauses
 square : ℕ → ℕ
 square n = n * n
 
--- 9.2 cond instead of if
+-- 9.2 cond instead of if. 9.3: abbrev pub makes it unfold everywhere, with no `unfolding` line
 abbrev pub larger : ℕ → ℕ → ℕ
 larger x y = cond (ltb x y) y x
 
--- 9.3 Pattern matching: zero and suc n
+-- 9.4 Pattern matching: zero and suc n
 pred : ℕ → ℕ
 pred zero = zero
 pred (suc n) = n
 
--- 9.4 Recursion (structural recursion only)
+-- 9.4 Recursion (structural recursion only). 9.3: unfoldable pub lets other modules write `unfolding sum`
 unfoldable pub sum : List ℕ → ℕ
 sum [] = 0
 sum (x ∷ rest) = x + sum rest
@@ -33,7 +33,7 @@ area3 : Shape → ℕ
 area3 (circle r) = 3 * r * r
 area3 (rect w h) = w * h
 
--- 9.6 Type parameters and levels
+-- 9.5 Type parameters and levels
 pub data Tree {ℓ} (A : Type ℓ) : Type ℓ where
   leaf : Tree A
   node : Tree A → A → Tree A → Tree A
@@ -46,7 +46,7 @@ unfoldable pub mirror {ℓ} : {A : Type ℓ} → Tree A → Tree A
 mirror leaf = leaf
 mirror (node l x r) = node (mirror r) x (mirror l)
 
--- 9.7 Option and elim (match as an expression)
+-- 9.6 Option and elim (match as an expression)
 head : List ℕ → Option ℕ
 head [] = none
 head (x ∷ _) = some x
@@ -54,7 +54,7 @@ head (x ∷ _) = some x
 or_zero : Option ℕ → ℕ
 or_zero o = elim o [ none ↦ 0 | some v ↦ v ]
 
--- 9.8 record
+-- 9.7 record
 record Point : Type 0 where
   x : ℕ
   y : ℕ
@@ -65,7 +65,7 @@ origin = record { x = 0; y = 0 }
 shift : Point → Point
 shift p = record p { x = p.x + 1 }
 
--- 9.9 Checking by computation: with unfolding, refl goes through
+-- 9.8 Checking by computation: with unfolding, refl goes through
 check-square : square 7 ≡ 49
 unfolding square
 check-square = refl

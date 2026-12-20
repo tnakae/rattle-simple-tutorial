@@ -64,7 +64,7 @@ The code part of Rattle uses Rust syntax as it is, so you first learn as much Ru
 
 7. [Reading AnTT](docs/07-antt-reading.md): symbols, function types, reading propositions, and a comparison with Lean 4
 8. [The AnTT check loop](docs/08-antt-loop.md): projects, `antt check` and holes `?`
-9. [Data types and functions](docs/09-antt-data.md): `ℕ`, `List`, `data`, `record` and `unfolding`
+9. [Data types and functions](docs/09-antt-data.md): `ℕ`, `List`, `data`, `record`, `unfolding`, `unfoldable` and `abbrev`
 10. [Equality and induction](docs/10-antt-proofs.md): `refl`, `sym`, `∙`, `ap` and `rw`, with a demonstration of filling holes one step at a time
 11. [Tactics](docs/11-antt-tactics.md): `omega`, `grind`, `grind_qf` and `absurd`
 12. [Writing specifications](docs/12-antt-specs.md): predicates, relations, existence and uniqueness
