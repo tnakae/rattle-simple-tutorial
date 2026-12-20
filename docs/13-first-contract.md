@@ -2,14 +2,17 @@
 
 > 日本語版はこちら → [第 13 章 最初の契約と証明](../docs_ja/13-first-contract.md)
 
-Back to Rattle. The subject is `max` from [`rattle/tests/programs/separate/a`](https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a), whose proofs go through in the CI of the Rattle repository. Make a package called `a/` in your own module and copy it out (the crate is named after the BUILD rule, `a`, and that name appears in the module names `Rattle.a....` in proofs).
+Back to Rattle. The subject is `max` from [`rattle/tests/programs/separate/a`](https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a), whose proofs go through in the CI of the Rattle repository. Make a package called `mymax/` in your own module (`myproj/` from chapter 1, 1.4) and copy it out. Upstream the crate is called `a`; here it is named `mymax` so the folder says what it holds. The crate is named after the BUILD rule, `mymax`, and that name appears in the module names `Rattle.mymax....` in proofs, where upstream has `Rattle.a....`.
+
+> **What has been checked**: everything in this chapter, 13.8 included, has been checked by the Rattle compiler on x86-64 Linux (the Rattle repository as of 2026-12-17, Bazel 9.3.1) in `myproj/mymax/`: `bazel build //mymax` exits with 0, the two `.dev` commands of 13.7 work, exercise 1 is rejected, and exercise 2 passes.
 
 ```
-a/
-├── BUILD.bazel
-├── src/lib.rt
-├── specs/Lib.antt
-└── proofs/Lib.antt
+myproj/
+└── mymax/
+    ├── BUILD.bazel
+    ├── src/lib.rt
+    ├── specs/Lib.antt
+    └── proofs/Lib.antt
 ```
 
 ## 13.1 BUILD.bazel
@@ -18,7 +21,7 @@ a/
 load("@rattle//bazel:rules.bzl", "rattle_library")
 
 rattle_library(
-    name = "a",
+    name = "mymax",
 )
 ```
 
@@ -64,7 +67,7 @@ The goals of each function are generated together as a record type, `needs.max-n
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
-use Rattle.a.crate.needs as needs
+use Rattle.mymax.crate.needs as needs
 from std.Logic use inl, inr
 
 pub max {𝓁} : needs.max-needs {𝓁}
@@ -80,7 +83,7 @@ Let's read it line by line. First, three pieces of notation that Part II didn't 
 | Line | Meaning |
 |---|---|
 | the first 2 lines | The standard opening. Contracts take the target machine (`ThisTarget`) as an argument, so proof files start this way. The name after `mod` is `proofs` in `Lib.antt` |
-| `use Rattle.a.crate.needs as needs` | The module of goals the compiler generated. `a` is the crate's name |
+| `use Rattle.mymax.crate.needs as needs` | The module of goals the compiler generated. `mymax` is the crate's name |
 | `pub max {𝓁} : needs.max-needs {𝓁}` | The answer to all the goals of the function `max`. Giving it the same name as the function is how it is recognized as the answer |
 | `record { returns = ... }` | fills in the goal `returns` |
 | `λ known. ...` | `known` is packed with the facts known up to that point |
@@ -118,9 +121,9 @@ pub ruleset default_tactic = (auto, my_lemma)
 ## 13.7 The work loop
 
 ```sh
-bazel run //a:a.dev                 # check what changed, and show the goals left
-bazel run //a:a.dev -- --only max   # max only
-bazel build //a                     # finishing: exit 0 means verified
+bazel run //mymax:mymax.dev                 # check what changed, and show the goals left
+bazel run //mymax:mymax.dev -- --only max   # max only
+bazel build //mymax                         # finishing: exit 0 means verified
 ```
 
 For each goal left, `.dev` shows the facts you can use and a template answer you can paste in. You can write `?` partway through a proof (as in AnTT, it shows what is needed there). When the output is long, narrow it down with `grep -E '^error|^    goal'`.
