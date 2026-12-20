@@ -2,14 +2,17 @@
 
 > English version → [Chapter 13 A first contract and proof](../docs/13-first-contract.md)
 
-ここから Rattle に戻ります。題材は [`rattle/tests/programs/separate/a`](https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a) の `max` で、Rattle のリポジトリの CI で証明が通っているものです。自分のモジュールに `a/` というパッケージを作って写経してください（クレート名は BUILD のルール名 `a` になり、証明の中のモジュール名 `Rattle.a....` に現れます）。
+ここから Rattle に戻ります。題材は [`rattle/tests/programs/separate/a`](https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/separate/a) の `max` で、Rattle のリポジトリの CI で証明が通っているものです。自分のモジュール（第 1 章 1.4 の `myproj/`）に `mymax/` というパッケージを作って写経してください。元のクレート名は `a` ですが、中身が分かるようにここでは `mymax` とします。クレート名は BUILD のルール名 `mymax` になり、証明の中のモジュール名 `Rattle.mymax....` に現れます（元のリポジトリでは `Rattle.a....`）。
+
+> **検証の状況**：13.8 を含むこの章の内容は、x86-64 Linux 上の Rattle コンパイラ（Rattle のリポジトリの 2026-12-17 の版、Bazel 9.3.1）で `myproj/mymax/` に置いて検査し、`bazel build //mymax` が exit 0 になること、13.7 の `.dev` の 2 つのコマンドが動くこと、やってみよう 1 が拒否され 2 が通ることを確認済みです。
 
 ```
-a/
-├── BUILD.bazel
-├── src/lib.rt
-├── specs/Lib.antt
-└── proofs/Lib.antt
+myproj/
+└── mymax/
+    ├── BUILD.bazel
+    ├── src/lib.rt
+    ├── specs/Lib.antt
+    └── proofs/Lib.antt
 ```
 
 ## 13.1 BUILD.bazel
@@ -18,7 +21,7 @@ a/
 load("@rattle//bazel:rules.bzl", "rattle_library")
 
 rattle_library(
-    name = "a",
+    name = "mymax",
 )
 ```
 
@@ -64,7 +67,7 @@ larger x y = cond (ltb x y) y x
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 
-use Rattle.a.crate.needs as needs
+use Rattle.mymax.crate.needs as needs
 from std.Logic use inl, inr
 
 pub max {𝓁} : needs.max-needs {𝓁}
@@ -81,7 +84,7 @@ max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_
 | 行 | 意味 |
 |---|---|
 | 最初の 2 行 | 決まり文句。契約は対象マシン（`ThisTarget`）を引数に取るので、証明ファイルはこの形で始める。`mod` の後の名前は、`Lib.antt` では `proofs` |
-| `use Rattle.a.crate.needs as needs` | コンパイラが生成したゴールのモジュール。`a` はクレート名 |
+| `use Rattle.mymax.crate.needs as needs` | コンパイラが生成したゴールのモジュール。`mymax` はクレート名 |
 | `pub max {𝓁} : needs.max-needs {𝓁}` | 関数 `max` のゴール一式への答え。名前を関数と同じにすると、答えとして認識される |
 | `record { returns = ... }` | ゴール `returns` を埋める |
 | `λ known. ...` | `known` には、その地点までに分かっている事実が詰まっている |
@@ -119,9 +122,9 @@ pub ruleset default_tactic = (auto, my_lemma)
 ## 13.7 作業のループ
 
 ```sh
-bazel run //a:a.dev                 # 変わった部分を検査し、残ったゴールを表示する
-bazel run //a:a.dev -- --only max   # max だけ
-bazel build //a                     # 仕上げ: exit 0 なら検証済み
+bazel run //mymax:mymax.dev                 # 変わった部分を検査し、残ったゴールを表示する
+bazel run //mymax:mymax.dev -- --only max   # max だけ
+bazel build //mymax                         # 仕上げ: exit 0 なら検証済み
 ```
 
 `.dev` は、残った各ゴールについて、使える事実と、貼り付けて使える答えの雛形を表示します。証明の途中には `?` を書けます（AnTT と同じく、そこで何が要るかが表示されます）。出力が長いときは `grep -E '^error|^    goal'` で絞り込みます。
