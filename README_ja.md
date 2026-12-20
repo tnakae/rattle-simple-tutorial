@@ -64,7 +64,7 @@ Rattle のコードの部分は Rust の文法をそのまま使うので、ま�
 
 7. [AnTT の読み方](docs_ja/07-antt-reading.md): 記号・関数の型・命題の読み方、Lean 4 との比較
 8. [AnTT の検査ループ](docs_ja/08-antt-loop.md): プロジェクト、`antt check`、穴 `?`
-9. [データ型と関数](docs_ja/09-antt-data.md): `ℕ`、`List`、`data`、`record`、`unfolding`
+9. [データ型と関数](docs_ja/09-antt-data.md): `ℕ`、`List`、`data`、`record`、`unfolding`、`unfoldable`、`abbrev`
 10. [等式と帰納法](docs_ja/10-antt-proofs.md): `refl`、`sym`、`∙`、`ap`、`rw`。穴を一手ずつ埋める実演付き
 11. [タクティク](docs_ja/11-antt-tactics.md): `omega`、`grind`、`grind_qf`、`absurd`
 12. [仕様を書く](docs_ja/12-antt-specs.md): 述語、関係、存在、一意性

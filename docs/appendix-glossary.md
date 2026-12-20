@@ -59,16 +59,16 @@ The terms used in this tutorial, grouped **by field** rather than alphabetically
 | proof | a value whose type is a proposition (7.9) |
 | dependent type | a type that depends on a value, as in `(n : ℕ) → n + 0 ≡ n`, where the type after uses an earlier argument (7.6, 7.9) |
 | clause | one line of a definition, such as `add a b = a + b` (7.2) |
-| constructor | each shape of a `data` type: `zero`, `suc`, `[]`, `◌∷◌` and so on (9.4) |
+| constructor | each shape of a `data` type: `zero`, `suc`, `[]`, `◌∷◌` and so on (9.5) |
 | implicit argument | an argument inferred without the caller writing it, such as `{A : Type 0}` (7.7) |
 | level, universe | the 0, 1 of `Type 0`, `Type 1`, and the collection of types `Type ℓ` (7.8) |
 | `unfolding` | the line that makes a definition's insides visible within that proof (8.4) |
-| `abbrev`, `unfoldable` | a definition whose insides are always visible, and one whose insides can be shown with `unfolding` (9.5) |
+| `abbrev`, `unfoldable` | a definition whose insides are always visible, and one whose insides can be shown with `unfolding` (9.3) |
 | hole | `?` or `?name`. An unfinished part, for which the goal is shown (8.5) |
 | goal (AnTT) | the proposition to prove at the place of a hole, shown right of `⊢` (8.5, 10.3) |
 | context | the variables and hypotheses usable at the place of a hole, shown above `⊢` (8.5) |
 | induction | proving by writing one clause per case and using the recursive call as a hypothesis (10.3) |
-| structural recursion | recursion that calls itself only on part of its argument. The only recursion AnTT allows (9.3) |
+| structural recursion | recursion that calls itself only on part of its argument. The only recursion AnTT allows (9.4) |
 | tactic | a term that builds a proof automatically: `omega`, `grind`, `grind_qf` and others (chapter 11) |
 | `refl` | the proof that both sides compute to the same thing (7.10) |
 | path | what AnTT's equality `≡` really is (cubical type theory). Day to day you can think of it as equality (10.1) |
