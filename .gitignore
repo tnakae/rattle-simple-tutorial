@@ -16,9 +16,6 @@ build/
 # The practice module of chapter 1 (1.4)
 /myproj/
 
-# The practice package of chapter 13 (made in myproj/, also ignored if made at the top)
-mymax/
-
 # Editors and operating systems
 .DS_Store
 .vscode/
